@@ -1,239 +1,72 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101d2a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="A320 Knowledge">
-<link rel="manifest" href="manifest.webmanifest">
-<title>A320 Knowledge</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="A320 Knowledge">
+<link rel="manifest" href="manifest.webmanifest"><title>A320 KNOWLEDGE</title>
 <style>
-:root{--navy:#101d2a;--navy2:#1d3042;--gold:#eec666;--ink:#172432;--muted:#657586;--bg:#f3f6f8;--line:#dce4ea;--green:#18794e;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-header{background:var(--navy);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:14px;color:var(--gold)}
-h1{font-size:27px;margin:20px 0 5px}header p{margin:0;color:#c3cfda;font-size:14px}
-main{max-width:760px;margin:auto;padding:16px 14px 100px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
-.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}
-.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
-.section-title{font-size:16px;font-weight:800;margin:24px 2px 10px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-height:90px;cursor:pointer;color:var(--ink)}
-.tile b{color:var(--navy)}.tile small{color:var(--muted)}
-button,select,input{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer}
-.primary{background:var(--gold);color:#172432;width:100%}.secondary{background:#e8eef2;color:var(--navy)}.dark{background:var(--navy);color:white}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolbar button{flex:1;min-width:120px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
-select,input[type=number],input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.qmeta{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.question{font-size:20px;font-weight:750;line-height:1.35;margin:14px 0 18px}
-.answer{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);margin:9px 0;padding:14px;border-radius:12px;color:var(--ink)}
-.answer.selected{border:2px solid var(--navy);background:#edf2f6}.answer.correct{border:2px solid var(--green);background:#eaf6ef}.answer.wrong{border:2px solid var(--red);background:#fff0ef}
-.feedback{padding:13px;border-radius:12px;background:#eef3f6;margin:14px 0;font-size:14px;line-height:1.5}
-.progress{height:7px;background:#e2e8ed;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px;z-index:5}
-footer button{background:transparent;color:var(--muted);font-size:11px;padding:8px 12px;flex:1}
-footer button.active{background:#edf2f6;color:var(--navy)}
-.notice{background:#fff7e5;border:1px solid #f0d99d;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
-ul{padding-left:20px;line-height:1.6}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
+:root{--navy:#101d2a;--navy2:#1b3042;--gold:#eec666;--bg:#f3f6f8;--paper:#fff;--ink:#172432;--muted:#667789;--line:#dce4ea;--green:#18794e;--red:#b42318;--blue:#245d83}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}header{background:linear-gradient(135deg,var(--navy),#20394e);color:#fff;padding:calc(17px + env(safe-area-inset-top)) 18px 22px}.brand{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:900}.hero{font-size:27px;font-weight:850;margin:17px 0 5px}.sub{font-size:13px;color:#c7d3dd;line-height:1.5}main{max-width:780px;margin:auto;padding:15px 14px calc(90px + env(safe-area-inset-bottom))}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.panel,.manual,.question-card,.result-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{font-size:23px;color:var(--navy);display:block}.stat span{font-size:10px;color:var(--muted)}.section-title{font-size:16px;font-weight:850;margin:23px 2px 10px}.manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.manual{display:flex;flex-direction:column;gap:5px;text-align:left;min-height:116px;color:var(--ink);cursor:pointer}.manual strong{font-size:13px;color:var(--navy)}.manual small{font-size:11px;color:var(--muted);line-height:1.35}.manual .tag{font-size:9px;font-weight:800;color:#8a6721;letter-spacing:.08em}.manual.active{border:2px solid var(--gold);background:#fffaf0}button,select,input{font:inherit}button{border:0;border-radius:11px;padding:12px 14px;font-weight:750;cursor:pointer}.primary{background:var(--gold);color:#172432;width:100%}.dark{background:var(--navy);color:#fff}.soft{background:#e9eff3;color:var(--navy)}.danger{background:#fff0ef;color:var(--red)}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.row.wrap{flex-wrap:wrap}label{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}select,input[type=number],input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.muted{font-size:12px;color:var(--muted);line-height:1.5}.pill{display:inline-block;padding:5px 8px;border-radius:99px;background:#edf2f6;color:#44586b;font-size:10px;font-weight:800}.notice{background:#fff7e5;border:1px solid #f0d99d;border-radius:12px;padding:11px;font-size:11px;line-height:1.5;color:#5d4b25}.hidden{display:none!important}.toolbar{display:flex;gap:8px;margin-top:12px}.toolbar>*{flex:1}.qmeta{font-size:10px;font-weight:850;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.question{font-size:20px;font-weight:800;line-height:1.35;margin:15px 0}.answer{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:white;border:1px solid var(--line);margin:8px 0;padding:13px;border-radius:12px;color:var(--ink);font-size:14px}.answer .letter{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#edf2f6;font-size:11px;font-weight:900;flex:none}.answer.correct{border:2px solid var(--green);background:#eef8f2}.answer.wrong{border:2px solid var(--red);background:#fff1f0}.answer:disabled{opacity:1}.feedback{padding:12px;border-radius:12px;background:#edf3f7;font-size:12px;line-height:1.5;margin:12px 0}.feedback.good{background:#eef8f2;color:#145c3b}.feedback.bad{background:#fff1f0;color:#8d211a}.progress{height:6px;background:#e4eaf0;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}.source{border:1px solid #d9e2e9;background:#f8fafb;border-radius:12px;padding:12px;margin-top:12px}.source b{font-size:11px}.source p{font-size:12px;line-height:1.55;margin:7px 0;color:#425568}.source small{font-size:10px;color:var(--muted)}.timer{font-variant-numeric:tabular-nums;font-size:13px;font-weight:900;color:var(--navy)}.result-score{font-size:42px;font-weight:900;color:var(--navy)}.review{padding:12px 0;border-bottom:1px solid var(--line)}.review:last-child{border:0}footer{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;background:#fff;border-top:1px solid var(--line);padding:7px 7px calc(7px + env(safe-area-inset-bottom));z-index:5}footer button{background:transparent;color:var(--muted);font-size:10px;flex:1;padding:9px 4px}footer button.active{background:#edf2f6;color:var(--navy)}.file-actions{display:flex;gap:8px;flex-wrap:wrap}.file-actions button{flex:1;min-width:130px}.search{margin-top:10px}@media(min-width:600px){.manual-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body>
-<header>
-  <div class="brand">✈ <span>A320 KNOWLEDGE</span></div>
-  <h1 id="heroTitle">Révise intelligemment.</h1>
-  <p id="heroSub">Ta banque de connaissances A320, à ton rythme.</p>
-</header>
+<header><div class="brand">✈ A320 KNOWLEDGE</div><div class="hero" id="hero">Train smarter. Fly sharper.</div><div class="sub" id="heroSub">A Flight Crew knowledge trainer built around your five reference manuals.</div></header>
 <main>
-  <section id="home">
-    <div class="stats">
-      <div class="stat"><strong id="totalCount">0</strong><span>Questions disponibles</span></div>
-      <div class="stat"><strong id="successRate">—</strong><span>Réussite globale</span></div>
-    </div>
-    <div class="section-title">Démarrer une session</div>
-    <div class="panel">
-      <label for="mode">Mode de révision</label>
-      <select id="mode"><option value="practice">Entraînement (correction immédiate)</option><option value="exam">Examen (correction à la fin)</option><option value="wrong">Revoir mes erreurs</option></select>
-      <label for="count">Nombre de questions</label>
-      <select id="count"><option>10</option><option>20</option><option>40</option><option>60</option><option>100</option><option value="all">Toutes</option></select>
-      <label for="ataFilter">Filtrer par chapitre ATA</label>
-      <select id="ataFilter"><option value="all">Tous les chapitres</option></select>
-      <button class="primary" id="startBtn" style="margin-top:15px">Commencer la session →</button>
-    </div>
-    <div class="section-title">Réviser par chapitre</div>
-    <div id="ataGrid" class="grid"></div>
-    <div class="section-title">Progression</div>
-    <div class="panel">
-      <div class="row"><b>Questions déjà traitées</b><b id="attempted">0</b></div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <p class="muted" id="progressText">Tes statistiques apparaîtront ici au fil des révisions.</p>
-    </div>
-  </section>
-
-  <section id="quiz" class="hidden">
-    <div class="row"><span class="qmeta" id="quizCounter">Question 1/10</span><span class="qmeta" id="quizAta">ATA --</span></div>
-    <div class="progress"><span id="quizProgress"></span></div>
-    <div class="question" id="questionText"></div>
-    <div id="answers"></div>
-    <div id="feedback" class="feedback hidden"></div>
-    <div class="toolbar">
-      <button class="secondary" id="quitBtn">Quitter</button>
-      <button class="dark" id="nextBtn" disabled>Valider / Suivant →</button>
-    </div>
-  </section>
-
-  <section id="results" class="hidden">
-    <div class="section-title">Résultat de la session</div>
-    <div class="panel">
-      <div style="font-size:38px;font-weight:850" id="scoreBig">0%</div>
-      <p id="scoreSummary"></p>
-      <div class="progress"><span id="scoreBar"></span></div>
-      <div id="reviewList"></div>
-      <button class="primary" id="againBtn">Retour à l'accueil</button>
-    </div>
-  </section>
-
-  <section id="library" class="hidden">
-    <div class="section-title">Gérer la banque de questions</div>
-    <div class="notice"><b>Important :</b> cette version contient uniquement une question de démonstration. Elle n'est pas une source de formation ou une référence opérationnelle. Nous remplirons la banque avec ton FCOM et vérifierons les références avant utilisation.</div>
-    <div class="panel" style="margin-top:12px">
-      <b>Importer une banque JSON</b>
-      <p class="muted">Sélectionne un fichier de questions préparé pour A320 Knowledge. L'import ajoute les questions à ta banque locale.</p>
-      <input id="importFile" type="file" accept=".json,application/json">
-      <div class="toolbar"><button class="secondary" id="importBtn">Importer</button><button class="secondary" id="exportBtn">Exporter ma banque</button></div>
-      <hr>
-      <b>Ajouter une question manuellement</b>
-      <label>Chapitre ATA</label><input id="newAta" type="text" placeholder="Ex. ATA 27">
-      <label>Système</label><input id="newSystem" type="text" placeholder="Ex. Flight Controls">
-      <label>Question</label><input id="newQuestion" type="text" placeholder="Écris la question">
-      <label>Proposition A</label><input id="a0" type="text">
-      <label>Proposition B</label><input id="a1" type="text">
-      <label>Proposition C</label><input id="a2" type="text">
-      <label>Proposition D</label><input id="a3" type="text">
-      <label>Numéro de la bonne réponse</label><select id="newCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-      <label>Explication et référence FCOM</label><input id="newExplanation" type="text" placeholder="Explication — référence exacte">
-      <button class="primary" id="addQuestion" style="margin-top:14px">Ajouter à ma banque</button>
-      <p class="muted" id="libraryMessage" aria-live="polite"></p>
-    </div>
-    <div class="section-title">Contenu actuel</div><div id="questionCountLabel" class="muted"></div>
-  </section>
-
-  <section id="help" class="hidden">
-    <div class="section-title">Comment utiliser A320 Knowledge</div>
-    <div class="panel">
-      <ol>
-        <li>Choisis un mode, le nombre de questions et éventuellement un ATA.</li>
-        <li>Réponds aux questions. En entraînement, la correction apparaît immédiatement ; en examen, elle apparaît à la fin.</li>
-        <li>Consulte les explications et références FCOM fournies avec chaque question.</li>
-        <li>Dans « Banque », importe une banque JSON, ajoute tes propres questions ou exporte une sauvegarde.</li>
-      </ol>
-      <div class="notice"><b>Confidentialité et stockage :</b> les questions et statistiques sont conservées dans le stockage local de ce navigateur sur cet appareil. Il n'y a ni compte, ni serveur de données, ni synchronisation automatique entre iPhone et ordinateur. Utilise Exporter pour sauvegarder et transférer ta banque.</div>
-      <p class="muted">L'application est un outil personnel d'étude. Elle ne remplace jamais les documents approuvés, les procédures en vigueur, les consignes de l'exploitant ou la formation réglementaire. Vérifie chaque question et chaque réponse dans la version applicable de ta documentation.</p>
-    </div>
-  </section>
+<section id="home">
+ <div class="stats"><div class="stat"><b id="totalQ">0</b><span>AVAILABLE QUESTIONS</span></div><div class="stat"><b id="attempted">0</b><span>ANSWERS SUBMITTED</span></div><div class="stat"><b id="accuracy">—</b><span>OVERALL ACCURACY</span></div></div>
+ <div class="section-title">Choose a reference manual</div><div class="manual-grid" id="manualGrid"></div>
+ <div class="section-title">Build your session</div><div class="panel">
+  <label for="mode">Training mode</label><select id="mode"><option value="practice">Practice — instant feedback</option><option value="exam">Exam — answers revealed at the end</option><option value="mistakes">Review my mistakes</option></select>
+  <div class="grid2"><div><label for="questionCount">Number of questions</label><select id="questionCount"><option>10</option><option>20</option><option>30</option><option>50</option><option value="all">All available</option></select></div><div><label for="duration">Exam duration</label><select id="duration"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div></div>
+  <label for="category">System / subject</label><select id="category"><option value="all">All systems and subjects</option></select>
+  <button class="primary" id="start">Start session →</button><p class="muted" id="availableHint">Choose a manual to narrow your session, or select All manuals.</p>
+ </div>
+ <div class="section-title">Study by system</div><div class="panel"><label for="systemSearch">Find a system or topic</label><input id="systemSearch" class="search" type="text" placeholder="e.g. Electrical, Autoflight, SOP, Limitations…"><div id="systemList"></div></div>
+ <div class="section-title">Your progress</div><div class="panel"><div class="row"><b>Learning activity</b><span class="pill" id="progressPct">0%</span></div><div class="progress"><span id="progressBar"></span></div><p class="muted" id="progressText">Your results will appear here after your first session.</p></div>
+ <div class="section-title">Question bank management</div><div class="panel"><p class="muted">Your personal question bank and results are stored locally in this browser on this iPhone. Export a backup regularly.</p><div class="file-actions"><button class="soft" id="exportBtn">Export question bank</button><button class="soft" id="importBtn">Import question bank</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div><p class="muted" id="bankStatus"></p></div>
+ <div class="notice" style="margin-top:12px"><b>Training aid only.</b> This app does not replace current approved aircraft documentation, operator procedures, instructor guidance or operational judgement. Always verify operational information against the latest controlled manuals.</div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="row"><span class="qmeta" id="counter">QUESTION 1 / 10</span><span class="timer hidden" id="timer">20:00</span></div><div class="progress"><span id="quizProgress"></span></div>
+ <div class="row wrap"><span class="pill" id="manualTag">FCOM</span><span class="qmeta" id="topicTag">ATA 21 · AIR CONDITIONING</span></div>
+ <div class="question-card" style="margin-top:12px"><div class="question" id="questionText"></div><div id="answers"></div><div id="feedback" class="feedback hidden"></div><button class="soft" id="sourceBtn" style="width:100%;margin-top:8px">View manual reference & explanation</button><div id="sourcePanel" class="source hidden"></div></div>
+ <div class="toolbar"><button class="soft" id="quit">Exit</button><button class="primary" id="next" disabled>Next question →</button></div>
+</section>
+<section id="results" class="hidden"><div class="section-title">Session report</div><div class="result-card"><div class="result-score" id="score">0%</div><b id="resultTitle">Session complete</b><p class="muted" id="resultSummary"></p><div class="progress"><span id="resultBar"></span></div><div class="grid2"><div class="stat"><b id="correctCount">0</b><span>CORRECT</span></div><div class="stat"><b id="wrongCount">0</b><span>INCORRECT / UNANSWERED</span></div></div><div class="section-title">Review answers</div><div id="reviewList"></div><button class="primary" id="homeBtn" style="margin-top:15px">Back to dashboard</button></div></section>
+<section id="library" class="hidden"><div class="section-title">Manual library</div><div class="panel"><p class="muted">The five manuals are represented as separate question-bank sources. This app stores references and concise study explanations, not copies of the manuals.</p><div id="libraryList"></div></div></section>
 </main>
-<footer>
-  <button class="active" data-tab="home">⌂<br>Accueil</button>
-  <button data-tab="library">▤<br>Banque</button>
-  <button data-tab="help">ⓘ<br>Aide</button>
-</footer>
+<footer><button class="active" data-tab="home">⌂<br>Dashboard</button><button data-tab="library">▤<br>Manuals</button><button data-tab="home" id="footerProgress">◷<br>Progress</button></footer>
 <script>
-const STORAGE_KEY='a320k_questions_v1', STATS_KEY='a320k_stats_v1';
-const demo=[{id:'demo-001',ata:'ATA 27',system:'Flight Controls',question:'Question de démonstration : quel document doit faire foi pour vérifier une information opérationnelle applicable à ton vol ?',answers:['Une ancienne note personnelle','La documentation approuvée et à jour applicable','Un forum Internet','Une question de quiz'],correct:1,explanation:'La documentation approuvée et à jour ainsi que les procédures de l’exploitant font foi. Cette question est illustrative et ne provient pas du FCOM.',reference:'Démonstration — à remplacer par une référence FCOM vérifiée.'}];
-let questions=loadQuestions(), stats=loadStats(), session=[], index=0, chosen=null, responses=[];
-function loadQuestions(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||demo.slice()}catch(e){return demo.slice()}}
-function loadStats(){try{return JSON.parse(localStorage.getItem(STATS_KEY))||{attempts:0,correct:0,answered:0,wrongIds:[]}}catch(e){return {attempts:0,correct:0,answered:0,wrongIds:[]}}}
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(questions));localStorage.setItem(STATS_KEY,JSON.stringify(stats))}
-function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
-function show(tab){['home','quiz','results','library','help'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('footer button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='home')renderHome();if(tab==='library')renderLibrary()}
-document.querySelectorAll('footer button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
-function uniqueAtas(){return [...new Set(questions.map(q=>q.ata||'Non classé'))].sort()}
-function renderHome(){
- document.getElementById('totalCount').textContent=questions.length;
- document.getElementById('successRate').textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+'%':'—';
- document.getElementById('attempted').textContent=stats.answered;
- document.getElementById('progressBar').style.width=Math.min(100,questions.length?stats.answered/questions.length*100:0)+'%';
- document.getElementById('progressText').textContent=stats.answered?`${stats.correct} bonne(s) réponse(s) sur ${stats.answered} réponse(s) enregistrée(s).`:'Tes statistiques apparaîtront ici au fil des révisions.';
- const sel=document.getElementById('ataFilter'), old=sel.value;sel.innerHTML='<option value="all">Tous les chapitres</option>'+uniqueAtas().map(a=>`<option>${esc(a)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
- document.getElementById('ataGrid').innerHTML=uniqueAtas().map(a=>`<button class="tile" data-ata="${esc(a)}"><b>${esc(a)}</b><small>${questions.filter(q=>(q.ata||'Non classé')===a).length} question(s)</small></button>`).join('')||'<p class="muted">Aucune question importée.</p>';
- document.querySelectorAll('[data-ata]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('ataFilter').value=b.dataset.ata;startSession()}));
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function startSession(){
- let pool=questions.slice(), ata=document.getElementById('ataFilter').value, mode=document.getElementById('mode').value;
- if(ata!=='all')pool=pool.filter(q=>q.ata===ata);
- if(mode==='wrong')pool=pool.filter(q=>stats.wrongIds.includes(q.id));
- if(!pool.length){alert('Aucune question disponible pour cette sélection.');return}
- let n=document.getElementById('count').value;session=shuffle(pool).slice(0,n==='all'?pool.length:Math.min(+n,pool.length));
- index=0;chosen=null;responses=[];show('quiz');renderQuestion();
-}
-document.getElementById('startBtn').onclick=startSession;
-function renderQuestion(){
- const q=session[index];chosen=null;
- document.getElementById('quizCounter').textContent=`Question ${index+1}/${session.length}`;
- document.getElementById('quizAta').textContent=(q.ata||'ATA —')+' · '+(q.system||'');
- document.getElementById('quizProgress').style.width=(index/session.length*100)+'%';
- document.getElementById('questionText').textContent=q.question;
- document.getElementById('feedback').classList.add('hidden');
- document.getElementById('nextBtn').disabled=true;
- document.getElementById('nextBtn').textContent=index===session.length-1?'Terminer':'Valider / Suivant →';
- document.getElementById('answers').innerHTML=(q.answers||[]).map((a,i)=>`<button class="answer" data-i="${i}"><b>${String.fromCharCode(65+i)}.</b> ${esc(a)}</button>`).join('');
- document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>selectAnswer(+b.dataset.i));
-}
-function selectAnswer(i){
- if(chosen!==null)return;chosen=i;
- document.querySelectorAll('.answer').forEach(b=>{let n=+b.dataset.i;b.classList.toggle('selected',n===i);if(document.getElementById('mode').value==='practice'){if(n===session[index].correct)b.classList.add('correct');if(n===i&&n!==session[index].correct)b.classList.add('wrong')}});
- const q=session[index],correct=i===q.correct;
- responses[index]={id:q.id,selected:i,correct};
- document.getElementById('nextBtn').disabled=false;
- if(document.getElementById('mode').value==='practice'){
-  let f=document.getElementById('feedback');f.classList.remove('hidden');f.innerHTML=`<b>${correct?'Bonne réponse':'Pas tout à fait'}</b><br>${esc(q.explanation||'Aucune explication fournie.')}<br><br><b>Référence :</b> ${esc(q.reference||'Non renseignée')}`;
- }
-}
-document.getElementById('nextBtn').onclick=()=>{
- if(chosen===null)return;
- if(index<session.length-1){index++;renderQuestion()}else finishSession();
-};
-document.getElementById('quitBtn').onclick=()=>show('home');
-function finishSession(){
- let correct=responses.filter(r=>r?.correct).length;
- stats.attempts++;stats.answered+=responses.length;stats.correct+=correct;
- responses.forEach(r=>{if(!r.correct&&!stats.wrongIds.includes(r.id))stats.wrongIds.push(r.id);if(r.correct)stats.wrongIds=stats.wrongIds.filter(id=>id!==r.id)});
- save();let pct=Math.round(correct/session.length*100);
- document.getElementById('scoreBig').textContent=pct+'%';
- document.getElementById('scoreSummary').textContent=`${correct} bonne(s) réponse(s) sur ${session.length}.`;
- document.getElementById('scoreBar').style.width=pct+'%';
- document.getElementById('reviewList').innerHTML='<hr>'+session.map((q,i)=>`<p><b>${responses[i]?.correct?'✓':'✕'} ${esc(q.ata)} — ${esc(q.question)}</b><br><span class="muted">${esc(q.explanation||'')}</span><br><span class="muted">Référence : ${esc(q.reference||'Non renseignée')}</span></p>`).join('');
- show('results');
-}
-document.getElementById('againBtn').onclick=()=>show('home');
-function renderLibrary(){document.getElementById('questionCountLabel').textContent=`${questions.length} question(s) actuellement enregistrée(s) sur cet appareil.`}
-document.getElementById('importBtn').onclick=async()=>{
- const f=document.getElementById('importFile').files[0];if(!f){alert('Choisis d’abord un fichier JSON.');return}
- try{let data=JSON.parse(await f.text());if(!Array.isArray(data))data=data.questions;if(!Array.isArray(data))throw Error('Le fichier doit contenir une liste de questions.');
- let valid=data.filter(q=>q.question&&Array.isArray(q.answers)&&q.answers.length>=2&&Number.isInteger(+q.correct)&&q.correct>=0&&q.correct<q.answers.length);
- if(!valid.length)throw Error('Aucune question valide trouvée.');
- valid=valid.map((q,i)=>({...q,id:q.id||'import-'+Date.now()+'-'+i,ata:q.ata||'Non classé'}));
- let ids=new Set(questions.map(q=>q.id));valid.forEach(q=>{if(ids.has(q.id))q.id=q.id+'-'+Date.now();questions.push(q)});save();renderLibrary();document.getElementById('libraryMessage').textContent=`${valid.length} question(s) importée(s).`;
- }catch(e){document.getElementById('libraryMessage').textContent='Import impossible : '+e.message}
-};
-document.getElementById('exportBtn').onclick=()=>download('a320-knowledge-questions.json',JSON.stringify(questions,null,2),'application/json');
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-document.getElementById('addQuestion').onclick=()=>{
- let answers=[0,1,2,3].map(i=>document.getElementById('a'+i).value.trim());
- let q={id:'manual-'+Date.now(),ata:document.getElementById('newAta').value.trim()||'Non classé',system:document.getElementById('newSystem').value.trim(),question:document.getElementById('newQuestion').value.trim(),answers,correct:+document.getElementById('newCorrect').value,explanation:document.getElementById('newExplanation').value.trim(),reference:'À compléter / vérifier'};
- if(!q.question||answers.some(a=>!a)){alert('Renseigne la question et les quatre propositions.');return}
- questions.push(q);save();renderLibrary();document.getElementById('libraryMessage').textContent='Question ajoutée.';['newQuestion','a0','a1','a2','a3','newExplanation'].forEach(id=>document.getElementById(id).value='');
-};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-renderHome();
-</script>
-</body>
-</html>
+const MANUALS=[
+ {id:'FCOM',name:'Flight Crew Operating Manual',short:'FCOM',edition:'23 Nov 2026',desc:'Aircraft systems, limitations, procedures and flight crew information.'},
+ {id:'FCTM',name:'Flight Crew Techniques Manual',short:'FCTM',edition:'18 Nov 2026',desc:'Airbus operational philosophy, techniques, SOP techniques and abnormal handling.'},
+ {id:'OMA',name:'Operations Manual Part A',short:'OM-A',edition:'Ed. 4 · Rev. 2 · 10 Nov 2026',desc:'Operator policies, responsibilities, operational procedures and flight crew requirements.'},
+ {id:'OMB',name:'Operations Manual Part B — A320',short:'OM-B A320',edition:'Ed. 2 · Rev. 1 · 04 Dec 2026',desc:'A320-specific limitations, procedures, performance and aircraft operating information.'},
+ {id:'OMC',name:'Operations Manual Part C',short:'OM-C',edition:'Ed. 4 · Rev. 0 · 27 Feb 2026',desc:'Route, aerodrome, airspace and operational information relevant to flight crew.'}
+];
+const SYSTEMS=[
+ ['Aircraft general','General / Cockpit','FCOM'],['Air Conditioning','ATA 21 · Air Conditioning','FCOM'],['Auto Flight','ATA 22 · Auto Flight','FCOM'],['Communications','ATA 23 · Communications','FCOM'],['Electrical Power','ATA 24 · Electrical','FCOM'],['Equipment','ATA 25 · Equipment','FCOM'],['Fire Protection','ATA 26 · Fire Protection','FCOM'],['Flight Controls','ATA 27 · Flight Controls','FCOM'],['Fuel','ATA 28 · Fuel','FCOM'],['Hydraulic Power','ATA 29 · Hydraulics','FCOM'],['Ice & Rain Protection','ATA 30 · Ice & Rain','FCOM'],['Indicating / Recording','ATA 31 · Indicating','FCOM'],['Landing Gear','ATA 32 · Landing Gear','FCOM'],['Navigation','ATA 34 · Navigation','FCOM'],['Oxygen','ATA 35 · Oxygen','FCOM'],['Pneumatic','ATA 36 · Pneumatic','FCOM'],['Doors','ATA 52 · Doors','FCOM'],['Powerplant','ATA 70 · Powerplant','FCOM'],['Airbus philosophy','AOP · Operational Philosophy','FCTM'],['Normal procedures','SOP · Normal Procedures','FCTM'],['Abnormal procedures','AEP · Abnormal Procedures','FCTM'],['Limitations','Aircraft Limitations','OMB'],['Performance','Performance','OMB'],['Operational policy','Flight Crew Operations','OMA'],['Aerodromes & routes','Routes / Aerodromes','OMC']
+];
+let questions=[];let selectedManual='all',session=[],answers=[],index=0,mode='practice',remaining=0,timerId=null,sessionStart=0,history=JSON.parse(localStorage.getItem('a320k_history')||'[]'),mistakes=JSON.parse(localStorage.getItem('a320k_mistakes')||'[]');
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function loadBank(){try{const r=await fetch('questions.json');if(r.ok){const d=await r.json();questions=Array.isArray(d)?d:(d.questions||[]);}}catch(e){}const extra=JSON.parse(localStorage.getItem('a320k_custom')||'[]');questions=[...questions,...extra];renderHome();}
+function renderHome(){ $('totalQ').textContent=questions.length;$('attempted').textContent=history.length;let n=history.length,c=history.filter(x=>x.correct).length;$('accuracy').textContent=n?Math.round(c/n*100)+'%':'—';$('manualGrid').innerHTML=MANUALS.map(m=>`<button class="manual ${selectedManual===m.id?'active':''}" data-manual="${m.id}"><span class="tag">${m.short} · ${m.edition}</span><strong>${m.name}</strong><small>${m.desc}</small></button>`).join('')+`<button class="manual ${selectedManual==='all'?'active':''}" data-manual="all"><span class="tag">COMPLETE LIBRARY</span><strong>All manuals</strong><small>Mixed questions from all five references.</small></button>`;
+ document.querySelectorAll('[data-manual]').forEach(b=>b.onclick=()=>{selectedManual=b.dataset.manual;renderHome();});let cats=[...new Set(questions.filter(q=>selectedManual==='all'||q.manual===selectedManual).map(q=>q.category))].sort();$('category').innerHTML='<option value="all">All systems and subjects</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');let available=questions.filter(q=>selectedManual==='all'||q.manual===selectedManual).length;$('availableHint').textContent=`${available} questions currently available in this selection.`;$('progressPct').textContent=n?Math.round(c/n*100)+'%':'0%';$('progressBar').style.width=(n?c/n*100:0)+'%';$('progressText').textContent=n?`${c} correct answers out of ${n} submitted.`:'Your results will appear here after your first session.';renderSystems();$('bankStatus').textContent=`${questions.length} questions loaded · ${MANUALS.length} manuals configured.`;}
+function renderSystems(){const q=$('systemSearch').value.toLowerCase();$('systemList').innerHTML=SYSTEMS.filter(s=>s.join(' ').toLowerCase().includes(q)).map(s=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b style="font-size:12px">${esc(s[0])}</b><div class="muted">${esc(s[1])} · ${esc(s[2])}</div></div><button class="soft" data-system="${esc(s[1])}" style="padding:8px 10px">Practice</button></div>`).join('');document.querySelectorAll('[data-system]').forEach(b=>b.onclick=()=>{let cat=b.dataset.system;$('category').value=cat;startSession();});}
+$('systemSearch').oninput=renderSystems;
+function show(id){['home','quiz','results','library'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('footer button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0);}
+document.querySelectorAll('footer button[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='library'){renderLibrary();show('library')}else show('home')});
+function renderLibrary(){$('libraryList').innerHTML=MANUALS.map(m=>`<div class="source"><b>${m.short} — ${m.name}</b><p>${m.desc}</p><small>Reference revision supplied: ${m.edition}</small></div>`).join('');}
+function startSession(){mode=$('mode').value;let cat=$('category').value;let pool=questions.filter(q=>(selectedManual==='all'||q.manual===selectedManual)&&(cat==='all'||q.category===cat));if(mode==='mistakes')pool=pool.filter(q=>mistakes.includes(q.id));if(!pool.length){alert('No questions match this selection yet. Choose another manual or subject, or import additional questions.');return;}let count=$('questionCount').value==='all'?pool.length:Number($('questionCount').value);session=pool.sort(()=>Math.random()-.5).slice(0,count);answers=Array(session.length).fill(null);index=0;sessionStart=Date.now();remaining=Number($('duration').value)*60;clearInterval(timerId);$('timer').classList.toggle('hidden',mode!=='exam');if(mode==='exam'){updateTimer();timerId=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerId);finishSession(true);}},1000);}show('quiz');renderQuestion();}
+$('start').onclick=startSession;
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;$('timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(remaining<=60)$('timer').style.color='var(--red)';else $('timer').style.color='var(--navy)';}
+function renderQuestion(){let q=session[index],answered=answers[index]!==null;$('counter').textContent=`QUESTION ${index+1} / ${session.length}`;$('quizProgress').style.width=((index)/session.length*100)+'%';$('manualTag').textContent=MANUALS.find(m=>m.id===q.manual)?.short||q.manual;$('topicTag').textContent=q.category;$('questionText').textContent=q.question;$('answers').innerHTML=q.options.map((o,i)=>`<button class="answer" data-answer="${i}" ${answered?'disabled':''}><span class="letter">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`).join('');document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.answer)));$('feedback').classList.add('hidden');$('sourcePanel').classList.add('hidden');$('sourceBtn').textContent='View manual reference & explanation';$('next').disabled=!answered;$('next').textContent=index===session.length-1?'Finish session ✓':'Next question →';if(answered)showAnswerState();}
+function choose(i){if(answers[index]!==null)return;answers[index]=i;let q=session[index];if(mode==='practice'){showAnswerState();$('next').disabled=false;}else{$('next').disabled=false;document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true);}}
+function showAnswerState(){let q=session[index],a=answers[index];document.querySelectorAll('[data-answer]').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add('correct');if(i===a&&a!==q.correct)b.classList.add('wrong');});if(mode==='practice'){$('feedback').classList.remove('hidden');$('feedback').className='feedback '+(a===q.correct?'good':'bad');$('feedback').textContent=(a===q.correct?'Correct. ':'Not quite. ')+q.explanation;}}
+$('sourceBtn').onclick=()=>{let q=session[index],p=$('sourcePanel');p.classList.toggle('hidden');$('sourceBtn').textContent=p.classList.contains('hidden')?'View manual reference & explanation':'Hide manual reference';p.innerHTML=`<b>${esc(q.sourceTitle||q.manual+' reference')}</b><p>${esc(q.referenceText||q.explanation)}</p><small>Reference: ${esc(q.reference||'See the applicable section in the current controlled manual.')} · ${esc(q.manual)}</small><p class="muted">This is a study note, not a substitute for consulting the full approved manual.</p>`;};
+$('next').onclick=()=>{if(answers[index]===null)return;if(index<session.length-1){index++;renderQuestion()}else finishSession(false)};$('quit').onclick=()=>{if(confirm('End this session and view your results?'))finishSession(false)};
+function finishSession(timeout){clearInterval(timerId);let correct=0;session.forEach((q,i)=>{let ok=answers[i]===q.correct;if(ok)correct++;if(answers[i]!==null){history.push({id:q.id,correct:ok,at:Date.now()});if(!ok&&!mistakes.includes(q.id))mistakes.push(q.id);if(ok)mistakes=mistakes.filter(x=>x!==q.id);}});localStorage.setItem('a320k_history',JSON.stringify(history.slice(-5000)));localStorage.setItem('a320k_mistakes',JSON.stringify(mistakes));let pct=Math.round(correct/session.length*100),unanswered=answers.filter(x=>x===null).length;$('score').textContent=pct+'%';$('resultTitle').textContent=timeout?'Time expired — session submitted':'Session complete';$('resultSummary').textContent=`${correct} correct out of ${session.length}. ${unanswered?unanswered+' unanswered. ':''}Duration: ${Math.round((Date.now()-sessionStart)/60000)} min.`;$('resultBar').style.width=pct+'%';$('correctCount').textContent=correct;$('wrongCount').textContent=session.length-correct;$('reviewList').innerHTML=session.map((q,i)=>`<div class="review"><div class="row"><b style="font-size:12px">Q${i+1}. ${esc(q.category)}</b><span class="pill" style="background:${answers[i]===q.correct?'#eef8f2':'#fff1f0'}">${answers[i]===null?'Unanswered':answers[i]===q.correct?'Correct':'Incorrect'}</span></div><p style="font-size:13px;line-height:1.4">${esc(q.question)}</p><p class="muted">Your answer: ${answers[i]===null?'—':esc(q.options[answers[i]])}<br>Correct answer: <b>${esc(q.options[q.correct])}</b></p><p class="muted">${esc(q.explanation)}</p><button class="soft" data-review-source="${i}" style="padding:8px 10px">Manual reference</button><div id="reviewSource${i}" class="source hidden"><b>${esc(q.reference||q.manual)}</b><p>${esc(q.referenceText||q.explanation)}</p></div></div>`).join('');document.querySelectorAll('[data-review-source]').forEach(b=>b.onclick=()=>{$('reviewSource'+b.dataset.reviewSource).classList.toggle('hidden')});show('results');renderHome();}
+$('homeBtn').onclick=()=>{show('home');renderHome()};
+$('exportBtn').onclick=()=>{let data={app:'A320 KNOWLEDGE',version:2,exportedAt:new Date().toISOString(),questions:questions,history:history,mistakes:mistakes};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='a320-knowledge-backup.json';a.click();URL.revokeObjectURL(a.href);};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.questions;if(!Array.isArray(arr))throw Error('No questions array');let custom=JSON.parse(localStorage.getItem('a320k_custom')||'[]');let ids=new Set([...questions,...custom].map(q=>q.id));let added=arr.filter(q=>q&&q.id&&!ids.has(q.id)&&validQuestion(q));localStorage.setItem('a320k_custom',JSON.stringify([...custom,...added]));await loadBank();alert(`${added.length} questions imported.`);}catch(err){alert('Import failed: '+err.message)}e.target.value='';};
+function validQuestion(q){return typeof q.question==='string'&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<4&&MANUALS.some(m=>m.id===q.manual)&&typeof q.category==='string';}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));loadBank();
+</script></body></html>

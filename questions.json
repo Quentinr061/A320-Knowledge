@@ -1,17 +1,464 @@
-[
-  {
-    "id": "demo-001",
-    "ata": "ATA 27",
-    "system": "Flight Controls",
-    "question": "Question de démonstration : quel document doit faire foi pour vérifier une information opérationnelle applicable à ton vol ?",
-    "answers": [
-      "Une ancienne note personnelle",
-      "La documentation approuvée et à jour applicable",
-      "Un forum Internet",
-      "Une question de quiz"
-    ],
-    "correct": 1,
-    "explanation": "La documentation approuvée et à jour ainsi que les procédures de l’exploitant font foi. Cette question est illustrative et ne provient pas du FCOM.",
-    "reference": "Démonstration — à remplacer par une référence FCOM vérifiée."
-  }
-]
+{
+  "version": 2,
+  "questions": [
+    {
+      "id": "FCOM-GEN-001",
+      "manual": "FCOM",
+      "category": "Aircraft general",
+      "difficulty": "easy",
+      "question": "Which crew members are the primary intended users of the A320 FCOM?",
+      "options": [
+        "Flight crew",
+        "Cabin crew only",
+        "Maintenance personnel only",
+        "Airport ground handlers"
+      ],
+      "correct": 0,
+      "explanation": "The FCOM is the Flight Crew Operating Manual and is written for flight crew use. It contains aircraft operating information, procedures, limitations and system descriptions.",
+      "reference": "FCOM \u00b7 General Information \u00b7 Manual purpose",
+      "referenceText": "Use the FCOM as the flight crew reference for aircraft systems, operating procedures and limitations. Always check the applicable aircraft and operator revision."
+    },
+    {
+      "id": "FCOM-21-001",
+      "manual": "FCOM",
+      "category": "ATA 21 \u00b7 Air Conditioning",
+      "difficulty": "easy",
+      "question": "What is the primary function of the air conditioning system?",
+      "options": [
+        "To condition and distribute air to the flight deck and cabin",
+        "To supply hydraulic pressure to flight controls",
+        "To provide electrical power to the AC buses",
+        "To control engine thrust automatically"
+      ],
+      "correct": 0,
+      "explanation": "The air conditioning system manages the conditioning and distribution of air to occupied compartments. The detailed architecture and controls are described in ATA 21.",
+      "reference": "FCOM \u00b7 DSC-21 \u00b7 Air Conditioning",
+      "referenceText": "Study the ATA 21 system description, controls and indications for the air conditioning and ventilation functions."
+    },
+    {
+      "id": "FCOM-22-001",
+      "manual": "FCOM",
+      "category": "ATA 22 \u00b7 Auto Flight",
+      "difficulty": "easy",
+      "question": "On the A320, which system provides flight guidance and flight management functions?",
+      "options": [
+        "FMGS",
+        "RMP only",
+        "CFDS only",
+        "BSCU"
+      ],
+      "correct": 0,
+      "explanation": "The Flight Management and Guidance System (FMGS) combines flight management and guidance functions. Its architecture and modes are covered in ATA 22.",
+      "reference": "FCOM \u00b7 DSC-22 \u00b7 Auto Flight / FMGS",
+      "referenceText": "Review the FMGS architecture, flight management functions, flight guidance modes and associated flight crew interfaces."
+    },
+    {
+      "id": "FCOM-23-001",
+      "manual": "FCOM",
+      "category": "ATA 23 \u00b7 Communications",
+      "difficulty": "easy",
+      "question": "Which cockpit control panel is used by the crew to select radio communication audio and transmit paths?",
+      "options": [
+        "Audio Control Panel (ACP)",
+        "ECAM Control Panel",
+        "Rudder trim panel",
+        "Brake and steering control unit"
+      ],
+      "correct": 0,
+      "explanation": "The Audio Control Panel provides flight crew audio selection and transmit/receive control. Refer to the communications system description for the installed configuration.",
+      "reference": "FCOM \u00b7 DSC-23 \u00b7 Communications",
+      "referenceText": "Review the audio management and radio communication controls in the communications system chapter."
+    },
+    {
+      "id": "FCOM-24-001",
+      "manual": "FCOM",
+      "category": "ATA 24 \u00b7 Electrical Power",
+      "difficulty": "easy",
+      "question": "What is the main purpose of the electrical power distribution system?",
+      "options": [
+        "To generate, distribute and manage electrical power for aircraft users",
+        "To pressurize the hydraulic reservoirs",
+        "To control cabin temperature only",
+        "To provide oxygen to the flight crew"
+      ],
+      "correct": 0,
+      "explanation": "The electrical system supplies and distributes electrical power to aircraft systems. Its sources, buses, switching and indications are described in ATA 24.",
+      "reference": "FCOM \u00b7 DSC-24 \u00b7 Electrical Power",
+      "referenceText": "Review the electrical power sources, distribution architecture, bus logic and flight deck indications."
+    },
+    {
+      "id": "FCOM-27-001",
+      "manual": "FCOM",
+      "category": "ATA 27 \u00b7 Flight Controls",
+      "difficulty": "easy",
+      "question": "What is the role of the flight control computers on the A320?",
+      "options": [
+        "They process pilot and system inputs to command the flight control surfaces according to the control laws",
+        "They generate engine electrical power",
+        "They control cabin pressurization only",
+        "They replace the hydraulic system"
+      ],
+      "correct": 0,
+      "explanation": "The fly-by-wire flight control system uses computers to process inputs and command the control surfaces. The control laws and protections are described in ATA 27.",
+      "reference": "FCOM \u00b7 DSC-27 \u00b7 Flight Controls",
+      "referenceText": "Study the flight control architecture, control laws, protections, degraded modes and associated indications."
+    },
+    {
+      "id": "FCOM-28-001",
+      "manual": "FCOM",
+      "category": "ATA 28 \u00b7 Fuel",
+      "difficulty": "easy",
+      "question": "Which cockpit display provides the crew with fuel quantity and fuel system status information?",
+      "options": [
+        "The ECAM fuel page",
+        "The flight controls page only",
+        "The cruise page of the MCDU only",
+        "The landing gear panel"
+      ],
+      "correct": 0,
+      "explanation": "Fuel quantity and system status are presented on the ECAM fuel page. Consult ATA 28 for the system architecture, indications and procedures.",
+      "reference": "FCOM \u00b7 DSC-28 \u00b7 Fuel",
+      "referenceText": "Review fuel storage, feed, transfer, refuel/defuel functions and ECAM indications."
+    },
+    {
+      "id": "FCOM-29-001",
+      "manual": "FCOM",
+      "category": "ATA 29 \u00b7 Hydraulics",
+      "difficulty": "easy",
+      "question": "How many independent hydraulic systems are installed on the A320 family baseline configuration?",
+      "options": [
+        "Three: Green, Blue and Yellow",
+        "Two: Green and Yellow",
+        "Four: Green, Blue, Yellow and Red",
+        "One common system"
+      ],
+      "correct": 0,
+      "explanation": "The A320 baseline architecture has three hydraulic systems: Green, Blue and Yellow. Refer to the applicable aircraft FCOM for system supply and component allocation details.",
+      "reference": "FCOM \u00b7 DSC-29 \u00b7 Hydraulic Power",
+      "referenceText": "Review the Green, Blue and Yellow hydraulic systems, their power sources, reservoirs, indications and users."
+    },
+    {
+      "id": "FCOM-30-001",
+      "manual": "FCOM",
+      "category": "ATA 30 \u00b7 Ice & Rain",
+      "difficulty": "easy",
+      "question": "Which system protects the flight crew's forward view from rain?",
+      "options": [
+        "Windshield wipers and rain-repellent provisions, as installed",
+        "The cargo ventilation system",
+        "The hydraulic PTU",
+        "The cabin recirculation fans"
+      ],
+      "correct": 0,
+      "explanation": "The windshield rain protection functions support the flight crew's external visibility. Refer to the aircraft-specific ATA 30 description for the installed equipment and limitations.",
+      "reference": "FCOM \u00b7 DSC-30 \u00b7 Ice and Rain Protection",
+      "referenceText": "Review windshield heating, rain protection and associated operating limitations for the applicable aircraft."
+    },
+    {
+      "id": "FCOM-32-001",
+      "manual": "FCOM",
+      "category": "ATA 32 \u00b7 Landing Gear",
+      "difficulty": "easy",
+      "question": "Which system provides normal braking control on the A320?",
+      "options": [
+        "The braking and steering control system",
+        "The flight management system",
+        "The air conditioning system",
+        "The radio management panel"
+      ],
+      "correct": 0,
+      "explanation": "The braking and steering control system manages normal braking functions and related control logic. Refer to ATA 32 for normal, alternate and emergency braking architecture.",
+      "reference": "FCOM \u00b7 DSC-32 \u00b7 Landing Gear / Brakes",
+      "referenceText": "Review normal braking, alternate braking, parking brake, anti-skid and nose wheel steering system descriptions."
+    },
+    {
+      "id": "FCOM-34-001",
+      "manual": "FCOM",
+      "category": "ATA 34 \u00b7 Navigation",
+      "difficulty": "easy",
+      "question": "Which sources can contribute to the FM position computation?",
+      "options": [
+        "Aircraft navigation sensors such as GNSS, inertial and radio navigation sources, according to availability and configuration",
+        "Only the weather radar",
+        "Only the transponder",
+        "Only the standby compass"
+      ],
+      "correct": 0,
+      "explanation": "FM position computation can use multiple navigation sources. The actual source selection and accuracy monitoring are described in the navigation and FMGS sections.",
+      "reference": "FCOM \u00b7 DSC-22 / DSC-34 \u00b7 Navigation",
+      "referenceText": "Review FM position computation, sensor inputs, navigation accuracy and position monitoring."
+    },
+    {
+      "id": "FCOM-35-001",
+      "manual": "FCOM",
+      "category": "ATA 35 \u00b7 Oxygen",
+      "difficulty": "easy",
+      "question": "What is the purpose of the flight crew oxygen system?",
+      "options": [
+        "To provide breathing oxygen to flight crew in the conditions specified by the aircraft procedures",
+        "To pressurize the cabin",
+        "To cool the avionics",
+        "To supply oxygen to the engines"
+      ],
+      "correct": 0,
+      "explanation": "The flight crew oxygen system provides breathing oxygen for the flight crew. System operation, indications and limitations are described in ATA 35.",
+      "reference": "FCOM \u00b7 DSC-35 \u00b7 Oxygen",
+      "referenceText": "Review flight crew oxygen supply, regulators, mask operation, indications and applicable procedures."
+    },
+    {
+      "id": "FCOM-52-001",
+      "manual": "FCOM",
+      "category": "ATA 52 \u00b7 Doors",
+      "difficulty": "easy",
+      "question": "What does the cockpit door indication system allow the crew to monitor?",
+      "options": [
+        "The status of monitored aircraft doors and related warnings",
+        "The position of the flight control sidesticks",
+        "The state of the engine anti-ice valves only",
+        "The FMGS navigation accuracy"
+      ],
+      "correct": 0,
+      "explanation": "Door indications provide flight crew awareness of monitored door status. Consult the aircraft-specific system description for the exact indications and warning logic.",
+      "reference": "FCOM \u00b7 DSC-52 \u00b7 Doors",
+      "referenceText": "Review door indication and warning functions relevant to flight crew awareness."
+    },
+    {
+      "id": "FCTM-AOP-001",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Operational Philosophy",
+      "difficulty": "easy",
+      "question": "What is the purpose of tasksharing between the Pilot Flying (PF) and Pilot Monitoring (PM)?",
+      "options": [
+        "To allocate duties clearly and maintain effective monitoring and communication",
+        "To allow both pilots to perform the same task simultaneously by default",
+        "To remove the need for standard calls",
+        "To transfer all aircraft control to the PM"
+      ],
+      "correct": 0,
+      "explanation": "Tasksharing defines complementary responsibilities and supports monitoring, coordination and communication. Use the operator's approved SOPs and the current FCTM guidance.",
+      "reference": "FCTM \u00b7 AOP-20 \u00b7 Tasksharing Rules and Communication",
+      "referenceText": "Review PF/PM task allocation, communication principles, standard calls and monitoring responsibilities."
+    },
+    {
+      "id": "FCTM-AOP-002",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Operational Philosophy",
+      "difficulty": "easy",
+      "question": "When a flight crew member identifies a safety-relevant deviation, what is the appropriate general response?",
+      "options": [
+        "Clearly communicate the deviation and apply the applicable SOP or intervention",
+        "Remain silent until the end of the flight",
+        "Assume the other pilot has already noticed",
+        "Change the flight path without communicating"
+      ],
+      "correct": 0,
+      "explanation": "Effective monitoring requires timely communication and appropriate action in accordance with the operator's SOPs and Airbus guidance.",
+      "reference": "FCTM \u00b7 AOP-20 / AOP-40 \u00b7 Tasksharing and Golden Rules",
+      "referenceText": "Review the FCTM guidance on communication, monitoring and the Golden Rules for Pilots."
+    },
+    {
+      "id": "FCTM-AUTO-001",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Auto Flight",
+      "difficulty": "medium",
+      "question": "What should the flight crew monitor after selecting a flight guidance mode?",
+      "options": [
+        "The FMA to confirm the armed and engaged modes",
+        "Only the selected altitude on the FCU",
+        "Only the ND range",
+        "The cabin temperature indication"
+      ],
+      "correct": 0,
+      "explanation": "The Flight Mode Annunciator is the primary reference for confirming armed and engaged guidance modes. Cross-check the aircraft response and the applicable FCTM guidance.",
+      "reference": "FCTM \u00b7 AS-FG-10-1 \u00b7 Auto Flight",
+      "referenceText": "Review mode awareness, FMA monitoring and the relationship between FCU selections and active guidance modes."
+    },
+    {
+      "id": "FCTM-PR-001",
+      "manual": "FCTM",
+      "category": "SOP \u00b7 Normal Procedures",
+      "difficulty": "medium",
+      "question": "What is the purpose of a stabilized approach concept?",
+      "options": [
+        "To ensure the aircraft is in a defined, controlled configuration and flight path before landing",
+        "To maximize configuration changes close to the runway",
+        "To replace approach briefings",
+        "To permit any speed or flight path if the runway is in sight"
+      ],
+      "correct": 0,
+      "explanation": "A stabilized approach provides defined criteria for a safe, predictable approach. The operator's approved stabilized approach policy and go-around criteria take precedence.",
+      "reference": "FCTM \u00b7 PR-NP-SOP-190 / PR-NP-SOP-250 \u00b7 Approach and Landing",
+      "referenceText": "Review the FCTM approach configuration, guidance management, stabilized approach criteria and landing technique. Apply the operator's approved criteria."
+    },
+    {
+      "id": "FCTM-PR-002",
+      "manual": "FCTM",
+      "category": "SOP \u00b7 Normal Procedures",
+      "difficulty": "medium",
+      "question": "During the approach, what is the key purpose of the approach briefing?",
+      "options": [
+        "To establish a shared plan, threats, roles and expected actions before workload increases",
+        "To replace the approach checklist",
+        "To authorize deviations from published procedures",
+        "To transfer PF duties to the PM"
+      ],
+      "correct": 0,
+      "explanation": "The briefing aligns both pilots on the approach plan, threats, task allocation and expected actions. Follow the operator's briefing policy.",
+      "reference": "FCTM \u00b7 PR-NP-SOP \u00b7 Normal Procedures",
+      "referenceText": "Review the FCTM normal procedures and the operator's approved briefing format and content."
+    },
+    {
+      "id": "OMB-LIM-001",
+      "manual": "OMB",
+      "category": "Aircraft Limitations",
+      "difficulty": "medium",
+      "question": "Where should a flight crew member verify the applicable aircraft operating limitations before flight?",
+      "options": [
+        "In the current controlled OM-B / aircraft limitations documentation applicable to the aircraft",
+        "In an unofficial online question bank",
+        "In a previous aircraft's briefing notes",
+        "In a generic social media post"
+      ],
+      "correct": 0,
+      "explanation": "Aircraft and operator limitations must be checked in the current controlled documentation applicable to the aircraft and operation. This question intentionally tests source discipline rather than a numerical limit.",
+      "reference": "OM-B A320 \u00b7 Limitations",
+      "referenceText": "Use the applicable OM-B A320 limitations section for the aircraft-specific approved limitations. Verify the current revision and applicability before use."
+    },
+    {
+      "id": "OMB-PERF-001",
+      "manual": "OMB",
+      "category": "Performance",
+      "difficulty": "easy",
+      "question": "Which source should be used for operator-specific A320 performance calculation policy?",
+      "options": [
+        "The current OM-B A320 and approved performance tools/procedures",
+        "A generic A320 study card",
+        "An unrelated operator's manual",
+        "A remembered value from a previous flight"
+      ],
+      "correct": 0,
+      "explanation": "Performance calculations must follow the operator's approved method and current aircraft-specific data. Do not substitute generic study material for approved performance tools.",
+      "reference": "OM-B A320 \u00b7 Performance",
+      "referenceText": "Review the OM-B performance chapter and the operator-approved performance calculation workflow and data sources."
+    },
+    {
+      "id": "OMA-FC-001",
+      "manual": "OMA",
+      "category": "Flight Crew Operations",
+      "difficulty": "easy",
+      "question": "According to the operator's OM-A, which document set defines company-wide operational policies and responsibilities?",
+      "options": [
+        "Operations Manual Part A",
+        "FCOM only",
+        "Aircraft QRH only",
+        "The airport chart package"
+      ],
+      "correct": 0,
+      "explanation": "OM-A contains company-wide operational policies, responsibilities and procedures. Aircraft-specific technical information is addressed in the relevant aircraft manuals.",
+      "reference": "OM-A \u00b7 Manual structure and operational policies",
+      "referenceText": "Use OM-A for operator policies, responsibilities and company operational procedures. Cross-reference aircraft-specific manuals when required."
+    },
+    {
+      "id": "OMA-FC-002",
+      "manual": "OMA",
+      "category": "Flight Crew Operations",
+      "difficulty": "easy",
+      "question": "Which principle applies when company procedures and aircraft manufacturer procedures are both relevant?",
+      "options": [
+        "Use the approved operator documentation and applicable aircraft manuals together, resolving conflicts through the operator's formal process",
+        "Ignore the operator manual",
+        "Use whichever procedure is shorter",
+        "Use an online forum as the deciding authority"
+      ],
+      "correct": 0,
+      "explanation": "Flight crew must use the approved, applicable controlled documentation and follow the operator's formal process for discrepancies or conflicts. Never resolve operational conflicts by guesswork.",
+      "reference": "OM-A \u00b7 Operational documentation and responsibilities",
+      "referenceText": "Review the operator's documentation hierarchy, responsibilities and process for reporting or resolving discrepancies."
+    },
+    {
+      "id": "OMC-ROUTE-001",
+      "manual": "OMC",
+      "category": "Routes / Aerodromes",
+      "difficulty": "easy",
+      "question": "What is the primary purpose of Operations Manual Part C for flight crew?",
+      "options": [
+        "To provide route, aerodrome and area-related operational information",
+        "To describe the internal design of the hydraulic system",
+        "To replace the aircraft limitations section",
+        "To provide cabin crew service procedures"
+      ],
+      "correct": 0,
+      "explanation": "OM-C contains route, aerodrome and area-related information used in flight operations. Aircraft system descriptions remain in the aircraft manuals.",
+      "reference": "OM-C \u00b7 Table of Contents \u00b7 Route and Aerodrome Information",
+      "referenceText": "Use OM-C for route, aerodrome, airspace and area-specific operational information relevant to the planned flight."
+    },
+    {
+      "id": "OMC-ROUTE-002",
+      "manual": "OMC",
+      "category": "Routes / Aerodromes",
+      "difficulty": "medium",
+      "question": "Before operating to an unfamiliar aerodrome, which information should the crew review in the applicable controlled sources?",
+      "options": [
+        "Aerodrome operating information, procedures, restrictions and relevant local requirements",
+        "Only the airport name",
+        "Only the destination weather",
+        "Only the aircraft registration"
+      ],
+      "correct": 0,
+      "explanation": "The crew must review the applicable aerodrome and route information, including relevant procedures and restrictions, using current approved sources.",
+      "reference": "OM-C \u00b7 Aerodrome Information",
+      "referenceText": "Review the OM-C aerodrome material together with current charts, NOTAMs, weather and other required operational information."
+    },
+    {
+      "id": "FCTM-AOP-003",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Abnormal Operations",
+      "difficulty": "medium",
+      "question": "According to the FCTM, what is the effect of pressing the EMER CANC pushbutton for a spurious caution?",
+      "options": [
+        "It cancels the aural alert and caution for the remainder of the flight, with a cancelled-caution indication on STATUS",
+        "It resets the affected system and removes the underlying failure",
+        "It inhibits every red warning for the remainder of the flight",
+        "It automatically performs the associated QRH procedure"
+      ],
+      "correct": 0,
+      "explanation": "The FCTM describes EMER CANC as cancelling the aural alert and caution for the remainder of the flight. It does not remove the underlying failure; consult the current FCTM and approved procedures.",
+      "reference": "FCTM \u00b7 AOP-30-50 \u00b7 Spurious Caution \u00b7 P 1/2",
+      "referenceText": "Study the FCTM guidance on the EMER CANC function and the resulting CANCELLED CAUTION indication on the STATUS page. The pushbutton does not remove the underlying failure."
+    },
+    {
+      "id": "FCTM-AOP-004",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Abnormal Operations",
+      "difficulty": "medium",
+      "question": "In the FCTM sequence for using QRH summaries after an abnormal event, what should the crew complete before referring to the CRUISE summary?",
+      "options": [
+        "The applicable ECAM procedure and STATUS page review",
+        "The landing checklist",
+        "The post-flight report",
+        "The after-start procedure"
+      ],
+      "correct": 0,
+      "explanation": "The FCTM describes applying ECAM first, including the procedure and STATUS page. After ECAM actions are complete, the crew then uses the QRH summaries as applicable.",
+      "reference": "FCTM \u00b7 AOP-30-60 \u00b7 Use of Summaries \u00b7 P 2/4",
+      "referenceText": "The FCTM sequence places ECAM actions and STATUS review before using the CRUISE section of the QRH summary. Follow the current aircraft procedure and operator policy."
+    },
+    {
+      "id": "FCTM-AOP-005",
+      "manual": "FCTM",
+      "category": "AOP \u00b7 Abnormal Operations",
+      "difficulty": "medium",
+      "question": "According to the FCTM, which QRH summary sections support approach preparation and the arrival briefing?",
+      "options": [
+        "APPROACH, LANDING and GO-AROUND",
+        "CLIMB, CRUISE and DESCENT only",
+        "TAXI, TAKEOFF and CLIMB",
+        "PARKING, SECURING and REFUELING"
+      ],
+      "correct": 0,
+      "explanation": "The FCTM describes using the APPROACH, LANDING and GO-AROUND sections to support approach preparation and the arrival briefing, as applicable.",
+      "reference": "FCTM \u00b7 AOP-30-60 \u00b7 Use of Summaries \u00b7 P 3/4\u20134/4",
+      "referenceText": "Review how the APPROACH, LANDING and GO-AROUND summary sections support approach preparation and briefing, including cross-checks of the STATUS page."
+    }
+  ]
+}

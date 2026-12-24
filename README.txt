@@ -1,28 +1,23 @@
-# A320 Knowledge — version de démarrage
+A320 KNOWLEDGE — Version 2
 
-## Contenu
-- `index.html` : application web responsive.
-- `questions.json` : banque initiale de démonstration (une question non issue du FCOM).
-- `manifest.webmanifest` et `sw.js` : installation PWA et cache hors connexion.
+Files
+- index.html: English, mobile-first PWA interface
+- questions.json: starter question bank
+- manifest.webmanifest: home-screen app metadata
+- sw.js: offline cache
 
-## Utilisation immédiate sur ordinateur
-Ouvrir `index.html` dans un navigateur. Les fonctions de quiz et le stockage local fonctionnent.
-Le mode hors connexion/PWA complet nécessite un hébergement HTTPS.
+Features
+- Five separate manual collections: FCOM, FCTM, OM-A, OM-B A320 and OM-C
+- Topic/system filters
+- Practice mode with immediate right/wrong feedback
+- Exam mode with timer and answers withheld until submission
+- End-of-session score and answer review
+- Manual reference / study note panel for each question
+- Local progress and mistakes tracking
+- Import/export question bank JSON
 
-## Installation gratuite sur iPhone
-1. Créer un compte GitHub gratuit si tu n'en as pas.
-2. Créer un dépôt public nommé `a320-knowledge` (ou un dépôt privé si tu préfères; vérifier les conditions GitHub Pages de ton compte).
-3. Ajouter les quatre fichiers du dossier à la racine du dépôt.
-4. Dans Settings > Pages, choisir Deploy from a branch, sélectionner `main` et `/root`, puis Save.
-5. GitHub fournit une adresse HTTPS. L'ouvrir dans Safari sur l'iPhone.
-6. Appuyer sur Partager > Sur l'écran d'accueil > Ajouter.
+Important
+This is a starter bank, not a complete or approved examination database. Questions are original study questions and the supporting notes are concise paraphrases. The app does not reproduce the manuals. Verify all operational information against the current controlled manuals and operator procedures. Do not use this app as an operational reference.
 
-## Données et sauvegardes
-Les questions et statistiques sont stockées dans le navigateur de chaque appareil (localStorage). Il n'y a pas de synchronisation automatique entre iPhone et ordinateur. Utiliser Banque > Exporter ma banque, puis importer ce JSON sur l'autre appareil. Les statistiques ne sont pas encore exportées.
-
-## Format d'une question
-Voir `questions.json`. `correct` est l'index de la bonne réponse, en commençant à zéro.
-Champs conseillés : `id`, `ata`, `system`, `question`, `answers`, `correct`, `explanation`, `reference`.
-
-## Important
-La question fournie est une démonstration uniquement. Il faut alimenter et vérifier la banque à partir de la version du FCOM applicable à ton avion/opérateur. Cette application est un support personnel de révision et ne remplace pas la documentation opérationnelle approuvée.
+Deployment
+Upload all files at the repository root and ensure GitHub Pages deploys branch main, folder /(root). After each update, refresh the website. If an older version remains on an iPhone, close the app fully and reload Safari; service-worker caches may take a moment to update.
