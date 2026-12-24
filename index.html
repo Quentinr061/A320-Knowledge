@@ -18,7 +18,7 @@ label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}select,inpu
 button{font:inherit;cursor:pointer}.primary{background:var(--gold);color:var(--navy);font-weight:800;border:0;border-radius:14px;padding:15px;width:100%;margin-top:16px}.secondary{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:700;color:var(--ink)}.muted{color:var(--muted)}.small{font-size:12px}
 .hidden{display:none!important}.pill{display:inline-block;background:#eef2f6;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700;color:#445469}
 .qtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.progress{height:6px;background:#e7edf2;border-radius:10px;overflow:hidden;margin:13px 0}.progress>div{height:100%;background:var(--gold);width:0}
-.question-card{padding:18px;margin-top:12px}.qtext{font-size:19px;font-weight:750;line-height:1.38;margin:16px 0}.choice{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;padding:14px 12px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font-size:15px;line-height:1.35}.letter{flex:0 0 27px;height:27px;border-radius:8px;background:#eef2f6;display:grid;place-items:center;font-weight:800}.choice.correct{border-color:var(--green);background:#eaf7f1}.choice.wrong{border-color:var(--red);background:#fff0f1}.choice:disabled{opacity:1}
+.question-card{padding:18px;margin-top:12px}.qtext{font-size:19px;font-weight:750;line-height:1.38;margin:16px 0}.choice{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;padding:14px 12px;margin:9px 0;border:1px solid var(--line);border-radius:13px;background:white;color:var(--ink);font-size:15px;line-height:1.35}.letter{flex:0 0 27px;height:27px;border-radius:8px;background:#eef2f6;display:grid;place-items:center;font-weight:800}.choice.correct{border-color:var(--green);background:#eaf7f1}.choice.wrong{border-color:var(--red);background:#fff0f1}.choice.pending{border-color:#9aa5b1;background:#e9edf1;color:#344253;box-shadow:inset 0 0 0 1px #c4ccd4}.choice.pending .letter{background:#cbd3dc;color:#243244}.choice:disabled{opacity:1}
 .feedback{border-radius:12px;padding:13px;margin-top:12px;font-size:14px}.good{background:#eaf7f1;color:#116b49}.bad{background:#fff0f1;color:#a42c38}
 footer.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}.nav button{flex:1;max-width:240px;background:transparent;border:0;padding:9px;border-radius:12px;font-weight:700;color:var(--muted)}.nav button.active{background:#edf1f5;color:var(--ink)}
 .ref{background:#f5f7f9;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.warning{background:#fff7e6;border:1px solid #f0d89a;border-radius:12px;padding:12px;color:#6e5519;font-size:13px}
@@ -28,8 +28,8 @@ footer.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px
 .quiz-arrows .arrow{width:54px;height:48px;padding:0;font-size:25px;font-weight:800;border-radius:14px}
 .question-navigator{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:14px}
 .navigator-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
-.question-squares{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.q-square{min-height:38px;border:0;border-radius:9px;background:#657487;color:#fff;font-weight:800;font-size:13px;padding:5px}
+.question-squares{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.q-square{min-height:27px;border:0;border-radius:7px;background:#657487;color:#fff;font-weight:800;font-size:10px;padding:3px}
 .q-square.current{outline:3px solid var(--navy);outline-offset:2px}
 .q-square.correct{background:#16865b}.q-square.incorrect{background:#c33c48}
 .q-square.flagged{background:#e9c66e;color:#182433}
@@ -72,9 +72,10 @@ footer.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px
   <div class="qtop"><span class="pill" id="qsection">SYSTEM</span><span class="muted small" id="qid"></span></div>
   <div class="qtext" id="qtext"></div>
   <div id="choices"></div>
-  <div id="feedback" class="hidden"></div>
-  <div class="ref hidden" id="reference"></div>
   <div class="quiz-arrows"><button class="secondary arrow" id="prevQuestion" aria-label="Previous question">←</button><button class="secondary arrow" id="nextQuestion" aria-label="Next question">→</button></div>
+  <div id="feedback" class="hidden"></div>
+  <button class="secondary hidden" id="moreInfo" style="width:100%;margin-top:12px">More info</button>
+  <div class="ref hidden" id="moreInfoPanel"></div>
  </div>
  <div id="questionNavigator" class="question-navigator hidden">
   <div class="navigator-title"><strong>Question navigator</strong><span class="small muted">Tap a number to jump</span></div>
