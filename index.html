@@ -23,6 +23,28 @@ button{font:inherit;cursor:pointer}.primary{background:var(--gold);color:var(--n
 footer.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}.nav button{flex:1;max-width:240px;background:transparent;border:0;padding:9px;border-radius:12px;font-weight:700;color:var(--muted)}.nav button.active{background:#edf1f5;color:var(--ink)}
 .ref{background:#f5f7f9;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.warning{background:#fff7e6;border:1px solid #f0d89a;border-radius:12px;padding:12px;color:#6e5519;font-size:13px}
 @media(min-width:600px){main{padding-top:22px}.stats{gap:14px}.question-card{padding:24px}}
+
+.quiz-arrows{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.quiz-arrows .arrow{width:54px;height:48px;padding:0;font-size:25px;font-weight:800;border-radius:14px}
+.question-navigator{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:14px}
+.navigator-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.question-squares{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.q-square{min-height:38px;border:0;border-radius:9px;background:#657487;color:#fff;font-weight:800;font-size:13px;padding:5px}
+.q-square.current{outline:3px solid var(--navy);outline-offset:2px}
+.q-square.correct{background:#16865b}.q-square.incorrect{background:#c33c48}
+.q-square.flagged{background:#e9c66e;color:#182433}
+.navigator-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--muted)}
+.navigator-legend span{display:flex;align-items:center;gap:5px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:#657487}
+.legend-dot.incorrect{background:#c33c48}.legend-dot.correct{background:#16865b}.legend-dot.flagged{background:#e9c66e}
+.flag-button{width:100%;margin-top:10px;border-color:#d6ad43}
+.flag-button.flagged{background:#fff4cf;border-color:#d6ad43}
+.review-status{font-weight:800;padding:4px 8px;border-radius:8px;font-size:11px}
+.review-status.correct{background:#e2f4ec;color:#11734c}.review-status.incorrect{background:#fde8e9;color:#ad2632}
+.review-status.unanswered{background:#edf1f5;color:#536273}
+.review-card{margin:9px 0}
+.review-card p{line-height:1.45}
+@media(min-width:520px){.question-squares{grid-template-columns:repeat(10,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -52,8 +74,14 @@ footer.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px
   <div id="choices"></div>
   <div id="feedback" class="hidden"></div>
   <div class="ref hidden" id="reference"></div>
-  <button class="primary hidden" id="next">NEXT QUESTION →</button>
+  <div class="quiz-arrows"><button class="secondary arrow" id="prevQuestion" aria-label="Previous question">←</button><button class="secondary arrow" id="nextQuestion" aria-label="Next question">→</button></div>
  </div>
+ <div id="questionNavigator" class="question-navigator hidden">
+  <div class="navigator-title"><strong>Question navigator</strong><span class="small muted">Tap a number to jump</span></div>
+  <div id="questionSquares" class="question-squares"></div>
+  <div class="navigator-legend small"><span><i class="legend-dot unanswered"></i>Unanswered</span><span><i class="legend-dot incorrect"></i>Incorrect</span><span><i class="legend-dot correct"></i>Correct</span><span><i class="legend-dot flagged"></i>Flagged</span></div>
+ </div>
+ <button class="secondary flag-button hidden" id="flagQuestion">⚑ Flag question</button>
  <button class="secondary" id="quit" style="width:100%;margin-top:12px">End session</button>
 </section>
 <section id="results" class="hidden">
