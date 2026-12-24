@@ -1,0 +1,17 @@
+[
+  {
+    "id": "demo-001",
+    "ata": "ATA 27",
+    "system": "Flight Controls",
+    "question": "Question de démonstration : quel document doit faire foi pour vérifier une information opérationnelle applicable à ton vol ?",
+    "answers": [
+      "Une ancienne note personnelle",
+      "La documentation approuvée et à jour applicable",
+      "Un forum Internet",
+      "Une question de quiz"
+    ],
+    "correct": 1,
+    "explanation": "La documentation approuvée et à jour ainsi que les procédures de l’exploitant font foi. Cette question est illustrative et ne provient pas du FCOM.",
+    "reference": "Démonstration — à remplacer par une référence FCOM vérifiée."
+  }
+]

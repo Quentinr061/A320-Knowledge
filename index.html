@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="A320 Knowledge">
+<link rel="manifest" href="manifest.webmanifest">
+<title>A320 Knowledge</title>
+<style>
+:root{--navy:#101d2a;--navy2:#1d3042;--gold:#eec666;--ink:#172432;--muted:#657586;--bg:#f3f6f8;--line:#dce4ea;--green:#18794e;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;font-size:14px;color:var(--gold)}
+h1{font-size:27px;margin:20px 0 5px}header p{margin:0;color:#c3cfda;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
+.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.section-title{font-size:16px;font-weight:800;margin:24px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-height:90px;cursor:pointer;color:var(--ink)}
+.tile b{color:var(--navy)}.tile small{color:var(--muted)}
+button,select,input{font:inherit}button{border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:#172432;width:100%}.secondary{background:#e8eef2;color:var(--navy)}.dark{background:var(--navy);color:white}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolbar button{flex:1;min-width:120px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+select,input[type=number],input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.qmeta{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.question{font-size:20px;font-weight:750;line-height:1.35;margin:14px 0 18px}
+.answer{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);margin:9px 0;padding:14px;border-radius:12px;color:var(--ink)}
+.answer.selected{border:2px solid var(--navy);background:#edf2f6}.answer.correct{border:2px solid var(--green);background:#eaf6ef}.answer.wrong{border:2px solid var(--red);background:#fff0ef}
+.feedback{padding:13px;border-radius:12px;background:#eef3f6;margin:14px 0;font-size:14px;line-height:1.5}
+.progress{height:7px;background:#e2e8ed;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px;z-index:5}
+footer button{background:transparent;color:var(--muted);font-size:11px;padding:8px 12px;flex:1}
+footer button.active{background:#edf2f6;color:var(--navy)}
+.notice{background:#fff7e5;border:1px solid #f0d99d;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+ul{padding-left:20px;line-height:1.6}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✈ <span>A320 KNOWLEDGE</span></div>
+  <h1 id="heroTitle">Révise intelligemment.</h1>
+  <p id="heroSub">Ta banque de connaissances A320, à ton rythme.</p>
+</header>
+<main>
+  <section id="home">
+    <div class="stats">
+      <div class="stat"><strong id="totalCount">0</strong><span>Questions disponibles</span></div>
+      <div class="stat"><strong id="successRate">—</strong><span>Réussite globale</span></div>
+    </div>
+    <div class="section-title">Démarrer une session</div>
+    <div class="panel">
+      <label for="mode">Mode de révision</label>
+      <select id="mode"><option value="practice">Entraînement (correction immédiate)</option><option value="exam">Examen (correction à la fin)</option><option value="wrong">Revoir mes erreurs</option></select>
+      <label for="count">Nombre de questions</label>
+      <select id="count"><option>10</option><option>20</option><option>40</option><option>60</option><option>100</option><option value="all">Toutes</option></select>
+      <label for="ataFilter">Filtrer par chapitre ATA</label>
+      <select id="ataFilter"><option value="all">Tous les chapitres</option></select>
+      <button class="primary" id="startBtn" style="margin-top:15px">Commencer la session →</button>
+    </div>
+    <div class="section-title">Réviser par chapitre</div>
+    <div id="ataGrid" class="grid"></div>
+    <div class="section-title">Progression</div>
+    <div class="panel">
+      <div class="row"><b>Questions déjà traitées</b><b id="attempted">0</b></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <p class="muted" id="progressText">Tes statistiques apparaîtront ici au fil des révisions.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="row"><span class="qmeta" id="quizCounter">Question 1/10</span><span class="qmeta" id="quizAta">ATA --</span></div>
+    <div class="progress"><span id="quizProgress"></span></div>
+    <div class="question" id="questionText"></div>
+    <div id="answers"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="toolbar">
+      <button class="secondary" id="quitBtn">Quitter</button>
+      <button class="dark" id="nextBtn" disabled>Valider / Suivant →</button>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="section-title">Résultat de la session</div>
+    <div class="panel">
+      <div style="font-size:38px;font-weight:850" id="scoreBig">0%</div>
+      <p id="scoreSummary"></p>
+      <div class="progress"><span id="scoreBar"></span></div>
+      <div id="reviewList"></div>
+      <button class="primary" id="againBtn">Retour à l'accueil</button>
+    </div>
+  </section>
+
+  <section id="library" class="hidden">
+    <div class="section-title">Gérer la banque de questions</div>
+    <div class="notice"><b>Important :</b> cette version contient uniquement une question de démonstration. Elle n'est pas une source de formation ou une référence opérationnelle. Nous remplirons la banque avec ton FCOM et vérifierons les références avant utilisation.</div>
+    <div class="panel" style="margin-top:12px">
+      <b>Importer une banque JSON</b>
+      <p class="muted">Sélectionne un fichier de questions préparé pour A320 Knowledge. L'import ajoute les questions à ta banque locale.</p>
+      <input id="importFile" type="file" accept=".json,application/json">
+      <div class="toolbar"><button class="secondary" id="importBtn">Importer</button><button class="secondary" id="exportBtn">Exporter ma banque</button></div>
+      <hr>
+      <b>Ajouter une question manuellement</b>
+      <label>Chapitre ATA</label><input id="newAta" type="text" placeholder="Ex. ATA 27">
+      <label>Système</label><input id="newSystem" type="text" placeholder="Ex. Flight Controls">
+      <label>Question</label><input id="newQuestion" type="text" placeholder="Écris la question">
+      <label>Proposition A</label><input id="a0" type="text">
+      <label>Proposition B</label><input id="a1" type="text">
+      <label>Proposition C</label><input id="a2" type="text">
+      <label>Proposition D</label><input id="a3" type="text">
+      <label>Numéro de la bonne réponse</label><select id="newCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      <label>Explication et référence FCOM</label><input id="newExplanation" type="text" placeholder="Explication — référence exacte">
+      <button class="primary" id="addQuestion" style="margin-top:14px">Ajouter à ma banque</button>
+      <p class="muted" id="libraryMessage" aria-live="polite"></p>
+    </div>
+    <div class="section-title">Contenu actuel</div><div id="questionCountLabel" class="muted"></div>
+  </section>
+
+  <section id="help" class="hidden">
+    <div class="section-title">Comment utiliser A320 Knowledge</div>
+    <div class="panel">
+      <ol>
+        <li>Choisis un mode, le nombre de questions et éventuellement un ATA.</li>
+        <li>Réponds aux questions. En entraînement, la correction apparaît immédiatement ; en examen, elle apparaît à la fin.</li>
+        <li>Consulte les explications et références FCOM fournies avec chaque question.</li>
+        <li>Dans « Banque », importe une banque JSON, ajoute tes propres questions ou exporte une sauvegarde.</li>
+      </ol>
+      <div class="notice"><b>Confidentialité et stockage :</b> les questions et statistiques sont conservées dans le stockage local de ce navigateur sur cet appareil. Il n'y a ni compte, ni serveur de données, ni synchronisation automatique entre iPhone et ordinateur. Utilise Exporter pour sauvegarder et transférer ta banque.</div>
+      <p class="muted">L'application est un outil personnel d'étude. Elle ne remplace jamais les documents approuvés, les procédures en vigueur, les consignes de l'exploitant ou la formation réglementaire. Vérifie chaque question et chaque réponse dans la version applicable de ta documentation.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <button class="active" data-tab="home">⌂<br>Accueil</button>
+  <button data-tab="library">▤<br>Banque</button>
+  <button data-tab="help">ⓘ<br>Aide</button>
+</footer>
+<script>
+const STORAGE_KEY='a320k_questions_v1', STATS_KEY='a320k_stats_v1';
+const demo=[{id:'demo-001',ata:'ATA 27',system:'Flight Controls',question:'Question de démonstration : quel document doit faire foi pour vérifier une information opérationnelle applicable à ton vol ?',answers:['Une ancienne note personnelle','La documentation approuvée et à jour applicable','Un forum Internet','Une question de quiz'],correct:1,explanation:'La documentation approuvée et à jour ainsi que les procédures de l’exploitant font foi. Cette question est illustrative et ne provient pas du FCOM.',reference:'Démonstration — à remplacer par une référence FCOM vérifiée.'}];
+let questions=loadQuestions(), stats=loadStats(), session=[], index=0, chosen=null, responses=[];
+function loadQuestions(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||demo.slice()}catch(e){return demo.slice()}}
+function loadStats(){try{return JSON.parse(localStorage.getItem(STATS_KEY))||{attempts:0,correct:0,answered:0,wrongIds:[]}}catch(e){return {attempts:0,correct:0,answered:0,wrongIds:[]}}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(questions));localStorage.setItem(STATS_KEY,JSON.stringify(stats))}
+function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+function show(tab){['home','quiz','results','library','help'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));document.querySelectorAll('footer button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='home')renderHome();if(tab==='library')renderLibrary()}
+document.querySelectorAll('footer button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function uniqueAtas(){return [...new Set(questions.map(q=>q.ata||'Non classé'))].sort()}
+function renderHome(){
+ document.getElementById('totalCount').textContent=questions.length;
+ document.getElementById('successRate').textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+'%':'—';
+ document.getElementById('attempted').textContent=stats.answered;
+ document.getElementById('progressBar').style.width=Math.min(100,questions.length?stats.answered/questions.length*100:0)+'%';
+ document.getElementById('progressText').textContent=stats.answered?`${stats.correct} bonne(s) réponse(s) sur ${stats.answered} réponse(s) enregistrée(s).`:'Tes statistiques apparaîtront ici au fil des révisions.';
+ const sel=document.getElementById('ataFilter'), old=sel.value;sel.innerHTML='<option value="all">Tous les chapitres</option>'+uniqueAtas().map(a=>`<option>${esc(a)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
+ document.getElementById('ataGrid').innerHTML=uniqueAtas().map(a=>`<button class="tile" data-ata="${esc(a)}"><b>${esc(a)}</b><small>${questions.filter(q=>(q.ata||'Non classé')===a).length} question(s)</small></button>`).join('')||'<p class="muted">Aucune question importée.</p>';
+ document.querySelectorAll('[data-ata]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('ataFilter').value=b.dataset.ata;startSession()}));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function startSession(){
+ let pool=questions.slice(), ata=document.getElementById('ataFilter').value, mode=document.getElementById('mode').value;
+ if(ata!=='all')pool=pool.filter(q=>q.ata===ata);
+ if(mode==='wrong')pool=pool.filter(q=>stats.wrongIds.includes(q.id));
+ if(!pool.length){alert('Aucune question disponible pour cette sélection.');return}
+ let n=document.getElementById('count').value;session=shuffle(pool).slice(0,n==='all'?pool.length:Math.min(+n,pool.length));
+ index=0;chosen=null;responses=[];show('quiz');renderQuestion();
+}
+document.getElementById('startBtn').onclick=startSession;
+function renderQuestion(){
+ const q=session[index];chosen=null;
+ document.getElementById('quizCounter').textContent=`Question ${index+1}/${session.length}`;
+ document.getElementById('quizAta').textContent=(q.ata||'ATA —')+' · '+(q.system||'');
+ document.getElementById('quizProgress').style.width=(index/session.length*100)+'%';
+ document.getElementById('questionText').textContent=q.question;
+ document.getElementById('feedback').classList.add('hidden');
+ document.getElementById('nextBtn').disabled=true;
+ document.getElementById('nextBtn').textContent=index===session.length-1?'Terminer':'Valider / Suivant →';
+ document.getElementById('answers').innerHTML=(q.answers||[]).map((a,i)=>`<button class="answer" data-i="${i}"><b>${String.fromCharCode(65+i)}.</b> ${esc(a)}</button>`).join('');
+ document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>selectAnswer(+b.dataset.i));
+}
+function selectAnswer(i){
+ if(chosen!==null)return;chosen=i;
+ document.querySelectorAll('.answer').forEach(b=>{let n=+b.dataset.i;b.classList.toggle('selected',n===i);if(document.getElementById('mode').value==='practice'){if(n===session[index].correct)b.classList.add('correct');if(n===i&&n!==session[index].correct)b.classList.add('wrong')}});
+ const q=session[index],correct=i===q.correct;
+ responses[index]={id:q.id,selected:i,correct};
+ document.getElementById('nextBtn').disabled=false;
+ if(document.getElementById('mode').value==='practice'){
+  let f=document.getElementById('feedback');f.classList.remove('hidden');f.innerHTML=`<b>${correct?'Bonne réponse':'Pas tout à fait'}</b><br>${esc(q.explanation||'Aucune explication fournie.')}<br><br><b>Référence :</b> ${esc(q.reference||'Non renseignée')}`;
+ }
+}
+document.getElementById('nextBtn').onclick=()=>{
+ if(chosen===null)return;
+ if(index<session.length-1){index++;renderQuestion()}else finishSession();
+};
+document.getElementById('quitBtn').onclick=()=>show('home');
+function finishSession(){
+ let correct=responses.filter(r=>r?.correct).length;
+ stats.attempts++;stats.answered+=responses.length;stats.correct+=correct;
+ responses.forEach(r=>{if(!r.correct&&!stats.wrongIds.includes(r.id))stats.wrongIds.push(r.id);if(r.correct)stats.wrongIds=stats.wrongIds.filter(id=>id!==r.id)});
+ save();let pct=Math.round(correct/session.length*100);
+ document.getElementById('scoreBig').textContent=pct+'%';
+ document.getElementById('scoreSummary').textContent=`${correct} bonne(s) réponse(s) sur ${session.length}.`;
+ document.getElementById('scoreBar').style.width=pct+'%';
+ document.getElementById('reviewList').innerHTML='<hr>'+session.map((q,i)=>`<p><b>${responses[i]?.correct?'✓':'✕'} ${esc(q.ata)} — ${esc(q.question)}</b><br><span class="muted">${esc(q.explanation||'')}</span><br><span class="muted">Référence : ${esc(q.reference||'Non renseignée')}</span></p>`).join('');
+ show('results');
+}
+document.getElementById('againBtn').onclick=()=>show('home');
+function renderLibrary(){document.getElementById('questionCountLabel').textContent=`${questions.length} question(s) actuellement enregistrée(s) sur cet appareil.`}
+document.getElementById('importBtn').onclick=async()=>{
+ const f=document.getElementById('importFile').files[0];if(!f){alert('Choisis d’abord un fichier JSON.');return}
+ try{let data=JSON.parse(await f.text());if(!Array.isArray(data))data=data.questions;if(!Array.isArray(data))throw Error('Le fichier doit contenir une liste de questions.');
+ let valid=data.filter(q=>q.question&&Array.isArray(q.answers)&&q.answers.length>=2&&Number.isInteger(+q.correct)&&q.correct>=0&&q.correct<q.answers.length);
+ if(!valid.length)throw Error('Aucune question valide trouvée.');
+ valid=valid.map((q,i)=>({...q,id:q.id||'import-'+Date.now()+'-'+i,ata:q.ata||'Non classé'}));
+ let ids=new Set(questions.map(q=>q.id));valid.forEach(q=>{if(ids.has(q.id))q.id=q.id+'-'+Date.now();questions.push(q)});save();renderLibrary();document.getElementById('libraryMessage').textContent=`${valid.length} question(s) importée(s).`;
+ }catch(e){document.getElementById('libraryMessage').textContent='Import impossible : '+e.message}
+};
+document.getElementById('exportBtn').onclick=()=>download('a320-knowledge-questions.json',JSON.stringify(questions,null,2),'application/json');
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+document.getElementById('addQuestion').onclick=()=>{
+ let answers=[0,1,2,3].map(i=>document.getElementById('a'+i).value.trim());
+ let q={id:'manual-'+Date.now(),ata:document.getElementById('newAta').value.trim()||'Non classé',system:document.getElementById('newSystem').value.trim(),question:document.getElementById('newQuestion').value.trim(),answers,correct:+document.getElementById('newCorrect').value,explanation:document.getElementById('newExplanation').value.trim(),reference:'À compléter / vérifier'};
+ if(!q.question||answers.some(a=>!a)){alert('Renseigne la question et les quatre propositions.');return}
+ questions.push(q);save();renderLibrary();document.getElementById('libraryMessage').textContent='Question ajoutée.';['newQuestion','a0','a1','a2','a3','newExplanation'].forEach(id=>document.getElementById(id).value='');
+};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderHome();
+</script>
+</body>
+</html>
