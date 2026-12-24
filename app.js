@@ -50,7 +50,7 @@ function choose(i,btn){
  [...$("choices").children].forEach((b,j)=>{b.disabled=true;if(currentOptions[j].correct)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
  if(!exam){
   $("feedback").className="feedback "+(correct?"good":"bad");$("feedback").textContent=correct?"Correct.":"Incorrect. The correct answer is highlighted.";
-  $("reference").classList.remove("hidden");$("reference").innerHTML=`<strong>Manual reference</strong><p class="small">${esc(q.reference||q.source)} · ${esc(q.section)}</p><p class="small">${esc(q.explanation||q.options[q.correctIndex])}</p><p class="small muted">Study aid only. For operational use, consult the current approved manual and operator SOP.</p>`;
+  $("reference").classList.remove("hidden");$("reference").innerHTML=`<strong>Manual reference</strong><p class="small">${esc(q.reference||q.source)} · ${esc(q.section)}</p>${q.manual==="FCOM"?`<p class="small"><strong>FCOM PDF page:</strong> ${esc(q.fcomPdfPage||"Not mapped")} · <strong>Match:</strong> ${q.referenceStatus==="candidate"?"Low-confidence candidate":"Automated match; verify"}</p>`:""}<p class="small">${esc(q.explanation||q.options[q.correctIndex])}</p><p class="small muted">Study aid only. Automated FCOM page matching is a locator, not an approved operational reference. Verify against the current controlled FCOM and operator SOP.</p>`;
   $("next").classList.remove("hidden");
  }else{$("next").classList.remove("hidden")}
 }
