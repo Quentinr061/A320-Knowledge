@@ -1,19 +1,25 @@
-A320 KNOWLEDGE — VERSION 4
+A320 KNOWLEDGE — RELEASE V5
 
-English-language A320 Flight Crew study application.
+INSTALLATION ON GITHUB PAGES
+1. Extract this ZIP archive.
+2. Open your A320-Knowledge repository on GitHub.
+3. Upload/replace every file at the repository root (not inside an extra folder).
+4. Commit the changes.
+5. Open your GitHub Pages URL and refresh.
 
-Includes question sets referencing the five supplied controlled documents:
-- FCOM — 23 Nov 2026
-- FCTM — 18 Nov 2026
-- HelloJets OM-A — Ed 4 Rev 2, 10 Nov 2026
-- HelloJets OM-B A320 — Ed 2 Rev 1, 04 Dec 2026
-- HelloJets OM-C — Ed 4 Rev 0, 27 Feb 2026
+CONTENTS
+- index.html: application interface
+- app.js: practice and exam logic
+- questions.json: question database
+- manifest.webmanifest and sw.js: iPhone home-screen/PWA support
 
-Features: manual selection, subject/category filters, four-option MCQs, practice feedback, timed exam mode, end-of-exam review, manual references, local progress, JSON import/export.
+QUESTION COUNTS
+- FCOM: existing imported question bank (875 usable questions; 35 held for review)
+- FCTM: 300 manual-derived practice questions
+- OM-A: 300 manual-derived practice questions
+- OM-B A320: 300 manual-derived practice questions
+- OM-C: 300 manual-derived practice questions
 
-IMPORTANT
-This is a study aid, not an approved operational document. It does not replace current controlled manuals, QRH/ECAM procedures, operator SOPs, training or instructor guidance. Verify every operational value and procedure against the applicable aircraft effectivity and latest controlled revision.
+The four added banks are generated from the supplied manuals and include a short source excerpt/section reference. They are study questions, not an approved examination database. Verify all operational decisions against the latest controlled manuals and operator SOPs. The FCOM source bank retains its previous answer-key extraction.
 
-Question bank note: this is an expanded, curated starter bank, not an exhaustive conversion of every paragraph in the five manuals. Additional questions should be authored and checked in batches against the exact manual section and revision.
-
-Deployment: upload index.html, questions.json, manifest.webmanifest, sw.js and README.txt to the repository root. GitHub Pages source: main / root. After deployment, close the installed web app and reopen it to load the new service-worker cache.
+All questions and interface labels are in English. Practice mode provides immediate feedback; timed exam mode withholds feedback until the final results.
