@@ -1,4 +1,4 @@
-A320 KNOWLEDGE — RELEASE V9
+A320 KNOWLEDGE — RELEASE V10
 
 Install: replace the six files in your GitHub repository with these files and commit the changes.
 
@@ -18,3 +18,9 @@ Answer integrity and limitations:
 - OM-A CPDLC items point to a subparagraph that is not present in the supplied OM-A; OM-A §12.11 refers the reader to OM-B Chapter 2.
 - OM-B §§2.1.4.5 and 2.1.4.6 could not be located in the supplied Edition 2 Revision 1. Those items are flagged in their More Info explanation.
 - This is a study aid only. Verify every operational requirement against the current controlled manual in IQSMS.
+
+
+V10 release: 132 OM-A and 188 OM-B A320 questions rewritten with company-manual terminology and exact section/page locators. OM-A/OM-B answer keys remain unofficial study corrections; always verify the controlled manual in IQSMS.
+
+
+V10 release: 132 OM-A and 188 OM-B A320 questions rewritten with company-manual terminology and exact section/page locators. OM-A/OM-B answer keys remain unofficial study corrections; always verify the controlled manual in IQSMS.
