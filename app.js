@@ -63,21 +63,16 @@ function confirmChoice(i){
 }
 function showPracticeFeedback(q,a){$("feedback").className="feedback "+(a.wasCorrect?"good":"bad");$("feedback").textContent=a.wasCorrect?"Correct.":"Incorrect. The correct answer is highlighted."}
 function sourceDetails(q){
- let explanation=String(q.explanation||"");
- let sourceNote="";
- let marker="Source note:";let pos=explanation.indexOf(marker);if(pos>=0)sourceNote=explanation.slice(pos+marker.length).trim();
- let heading="";let hm=explanation.match(/Relevant page heading:\s*([^.]*)/i);if(hm)heading=hm[1].trim();
- let brief=sourceNote||explanation.replace(/^FCOM cross-reference locator[^.]*\.\s*/i,"").trim();
- let excerpt=brief.split(/\s+/).slice(0,25).join(" ");
- let html=`<strong>Reference manual</strong><p class="small">${esc(q.reference||q.source||"Reference not recorded")}</p>`;
- if(q.manual==="FCOM"){
-  html+=`<p class="small"><strong>FCOM section:</strong> ${esc(q.fcomSectionCode||"Not mapped")} · <strong>PDF page:</strong> ${esc(q.fcomPdfPage??"Not mapped")}</p>`;
-  html+=`<p class="small"><strong>Relevant heading:</strong> ${esc(heading||q.section)}</p>`;
-  if(excerpt)html+=`<p class="small"><strong>Short FCOM context:</strong> ${esc(excerpt)}${brief.split(/\s+/).length>25?"…":""}</p>`;
-  html+=`<p class="small muted">The page match is automated and may be approximate. Use the section code and page locator to verify the current controlled FCOM. This study aid provides a concise context note, not a verbatim reproduction of the manual.</p>`;
- } else if(brief) html+=`<p class="small">${esc(brief)}</p>`;
- if(q.source)html+=`<p class="small muted"><strong>Question source:</strong> ${esc(q.source)}</p>`;
- return html;
+ if(q.manual==="OM-A"||q.manual==="OM-B A320"){
+  let excerpt=String(q.manualExcerpt||"").trim();
+  let status=String(q.referenceStatus||"");
+  let html=`<strong>Verbatim manual excerpt</strong><p class="small muted">${esc(q.reference||q.source||"Reference not recorded")}</p>`;
+  if(status.includes("not-found-in-supplied-revision")){html+=`<p class="small muted"><strong>Reference note:</strong> The exact subsection cited by the study correction was not found in the supplied manual revision. The excerpt below is the corresponding parent or nearest current provision; verify the original question reference before relying on it.</p>`;} if(status.includes("answer-key-reference-mismatch")){html+=`<p class="small muted"><strong>Answer-key note:</strong> The answer supplied in the non-official correction key could not be located in this cited subsection. Verify the answer and reference against the current controlled manual.</p>`;}
+  if(excerpt) html+=`<pre class="manual-excerpt">${esc(excerpt)}</pre>`;
+  else html+=`<p class="small">No verbatim excerpt was mapped for this question. Check the cited section in the controlled manual.</p>`;
+  return html;
+ }
+ let explanation=String(q.explanation||"");let sourceNote="";let marker="Source note:";let pos=explanation.indexOf(marker);if(pos>=0)sourceNote=explanation.slice(pos+marker.length).trim();let heading="";let hm=explanation.match(/Relevant page heading:\s*([^.]*)/i);if(hm)heading=hm[1].trim();let brief=sourceNote||explanation.replace(/^FCOM cross-reference locator[^.]*\.\s*/i,"").trim();let excerpt=brief.split(/\s+/).slice(0,25).join(" ");let html=`<strong>Reference manual</strong><p class="small">${esc(q.reference||q.source||"Reference not recorded")}</p>`;if(q.manual==="FCOM"){html+=`<p class="small"><strong>FCOM section:</strong> ${esc(q.fcomSectionCode||"Not mapped")} · <strong>PDF page:</strong> ${esc(q.fcomPdfPage??"Not mapped")}</p><p class="small"><strong>Relevant heading:</strong> ${esc(heading||q.section)}</p>`;if(excerpt)html+=`<p class="small"><strong>Short FCOM context:</strong> ${esc(excerpt)}${brief.split(/\s+/).length>25?"…":""}</p>`;html+=`<p class="small muted">The page match is automated and may be approximate. Use the section code and page locator to verify the current controlled FCOM. This study aid provides a concise context note, not a verbatim reproduction of the manual.</p>`;}else if(brief)html+=`<p class="small">${esc(brief)}</p>`;if(q.source)html+=`<p class="small muted"><strong>Question source:</strong> ${esc(q.source)}</p>`;return html;
 }
 function toggleMoreInfo(){let panel=$("moreInfoPanel");if(panel.classList.contains("hidden")){panel.innerHTML=sourceDetails(session[idx]);panel.classList.remove("hidden");$("moreInfo").textContent="Hide info"}else{panel.classList.add("hidden");$("moreInfo").textContent="More info"}}
 function goToQuestion(target){if(target<0||target>=session.length)return;idx=target;currentOptions=[];renderQuestion()}
